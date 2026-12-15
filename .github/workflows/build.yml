@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -35,7 +35,10 @@ jobs:
 
       - name: Import Froggy images
         run: |
-          python3 scripts/import_froggy.py /tmp/google-weather-icons/froggie/v1/square app/src/main/res/drawable-nodpi app/src/main/res/values/froggy_assets.xml
+          python3 scripts/import_froggy.py \
+            /tmp/google-weather-icons/froggie/v1/v1/square \
+            app/src/main/res/drawable-nodpi \
+            app/src/main/res/values/froggy_assets.xml
 
       - name: Build APK
         run: gradle --no-daemon assembleDebug
